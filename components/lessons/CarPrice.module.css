@@ -1,0 +1,4 @@
+.grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 13rem), 1fr)); gap: 1rem; margin: 1rem 0; }
+.file, .grid label { display: grid; gap: .4rem; }
+.grid input, .grid select, .file input { box-sizing: border-box; width: 100%; max-width: 100%; padding: .6rem; font: inherit; color-scheme: dark; }
+.result { margin: 1rem 0 0; font-size: 1.1rem; }

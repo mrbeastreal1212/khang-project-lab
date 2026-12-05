@@ -10,10 +10,10 @@ export default function Home() {
         <h1 className="hero-title">PROJECT LAB</h1>
         <p className="hero-badges">Games • Machine Learning • Web Development</p>
         <p className="hero-description">
-          A collection of projects built while learning computer science and software development.
+          Run an algorithm, train a classifier or explore a table. Thử các bài thực hành khoa học máy tính ngay trên trình duyệt.
         </p>
         <Link href="/projects" className="btn btn-primary">
-          Explore Projects
+          Explore labs · Mở phòng thực hành
         </Link>
       </section>
 

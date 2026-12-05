@@ -1,0 +1,24 @@
+import assert from "node:assert/strict";
+import { bstTrace, pruneTrace, sortTrace } from "../components/lessons/algorithm-steps.mjs";
+import { parseCsv, summarize } from "../components/lessons/csv-workbench.mjs";
+
+assert.deepEqual(sortTrace("2, -4, 2, 1").at(-1).values, [-4,1,2,2]);
+assert.match(bstTrace("2,1,3,2").at(-1).note, /1, 2, 3$/);
+assert.deepEqual(pruneTrace(1, "").at(-1).values, [1]);
+assert.deepEqual(pruneTrace(4, "1 2\n2 3\n3 4").at(-1).values, [2,3]);
+assert.throws(() => pruneTrace(4, "1 2\n2 3\n3 1"), /Disconnected/);
+assert.throws(() => sortTrace("2, NaN"));
+const {headers,records}=parseCsv('\uFEFFgroup,score\r\n"A,A",3\r\nB,7\r\nB,7\r\n"C""C",\r\n');
+assert.deepEqual(headers,["group","score"]);
+assert.deepEqual(records[3],['C"C',""]);
+const summary=summarize(records,1,"",true,"mean");
+assert.equal(summary.mean,5);
+assert.equal(summary.clean.length,3);
+assert.deepEqual(summary.clean[2],['C"C',"5"]);
+assert.equal(summarize(records,1,"A,A",false,"keep").mean,3);
+assert.equal(summarize(records,1,"",true,"drop").clean.length,2);
+assert.deepEqual(parseCsv('x,y\n"line\nbreak",0').records,[["line\nbreak","0"]]);
+assert.throws(()=>parseCsv('a,a\n1,2'),/headers/);
+assert.throws(()=>parseCsv('a,b\n"x,y'),/quote/);
+assert.throws(()=>parseCsv('a,b\n1'),/widths/);
+console.log("Algorithm traces and CSV checks passed.");

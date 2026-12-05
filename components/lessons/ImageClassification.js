@@ -1,6 +1,9 @@
+import ImageLab from "./ImageLab";
+
 export default function ImageClassification() {
   return (
     <>
+      <ImageLab />
       <section className="detail-section">
         <h2 className="detail-section-title">What can colour predict?</h2>
         <p className="detail-text">Each photo becomes 96 numbers: 48 histogram bins for hue, saturation and brightness, plus the red, green and blue values of a 4 × 4 grid. Each feature is scaled using its training-set standard deviation. The five nearest training photos vote on the label.</p>

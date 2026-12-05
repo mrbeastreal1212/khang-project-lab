@@ -153,3 +153,13 @@ The original handover is preserved above. The registry retains its six historica
 Downloads in `public/learning/` contain authored educational material. Obtain licensed data separately to reproduce data-dependent experiments. The image ZIP contains its dependency file. For the car-price script use Python and NumPy. For the scanner use NumPy and OpenCV. Tree centers and the grade exercise use the Python standard library.
 
 Use Node 24, `npm ci`, `npm run lint` and `npm run build`. Netlify publishes `out/`; the Windows postbuild script provides dotted navigation payload filenames for static serving. The portfolio domain supplied by the owner is https://pkwebsite1202.netlify.app. Confirm deployment using the emitted lesson HTML and download hashes.
+
+## Interactive release
+
+All six historical project URLs now open working exercises. The platformer uses a newly authored level with turn-based movement. The web card editor exposes its generated HTML. The classification and regression labs train on editable points in memory. The two algorithm visualizers accept input, pause and step forward or backward. The tree-centre lesson also accepts an edge list.
+
+The CSV workbench under `/projects/csv-cleaning` reads UTF-8 comma-separated text locally. A small authored notebook reproduces the transformation. The sheet reader accepts a local picture or a generated practice sheet. The image and vehicle predictors require the visitor to select a compatible private model file. Their pages link to training code. Keep all fitted parameters, source data and original notebook outputs outside the public repository.
+
+The Google sign-in lesson under `/projects/google-auth-profiles` demonstrates ownership rules in the browser. Its downloadable standalone app connects to the Firebase Auth and Firestore emulators on loopback. The fictional Google chooser, session restoration, owner CRUD and denied cross-account access can be tested without connecting to a real project. See the README in the download.
+
+For an interactive release, check the exported pages in Chrome at desktop and mobile widths. Submit invalid input, exercise the generated sheet and test local model import, prediction and rejection. Verify that SVG chart titles have text in the static HTML and that direct loads show no React hydration errors. A successful local export does not establish the production deploy SHA.

@@ -1,0 +1,7 @@
+.controls { display: grid; gap: 1rem; padding: 0; margin: 1rem 0; border: 0; min-width: 0; }
+.controls label { display: grid; gap: .4rem; font-weight: 600; }
+.controls input { font: inherit; max-width: 100%; min-width: 0; }
+.controls button { justify-self: start; }
+.preview { position: relative; display: block; width: fit-content; max-width: 100%; margin: 1rem 0; }
+.preview canvas { display: block; max-width: 100%; height: auto; max-height: 65vh; cursor: crosshair; touch-action: manipulation; }
+.point { position: absolute; width: 12px; height: 12px; transform: translate(-50%, -50%); background: #ffb900; border: 2px solid #171512; border-radius: 50%; pointer-events: none; }
