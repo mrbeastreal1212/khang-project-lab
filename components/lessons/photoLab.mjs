@@ -33,13 +33,13 @@ export function validateModel(model) {
   }
 }
 
-export function photoVector(canvas) {
+export function photoVector(canvas, side=8) {
   const ctx = canvas.getContext("2d", { willReadFrequently: true });
   const rgb = [];
-  for (let y = 0; y < 8; y++) {
-    for (let x = 0; x < 8; x++) {
-      const px = Math.floor((2*x+1)*canvas.width/16);
-      const py = Math.floor((2*y+1)*canvas.height/16);
+  for (let y = 0; y < side; y++) {
+    for (let x = 0; x < side; x++) {
+      const px = Math.floor((2*x+1)*canvas.width/(2*side));
+      const py = Math.floor((2*y+1)*canvas.height/(2*side));
       const pixel = ctx.getImageData(px, py, 1, 1).data;
       for (let channel = 0; channel < 3; channel++) rgb.push(pixel[channel]/255);
     }

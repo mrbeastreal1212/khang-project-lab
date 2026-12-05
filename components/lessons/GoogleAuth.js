@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import LocalEmulatorLink from "./LocalEmulatorLink";
 
 export default function GoogleAuth() {
   const [viewer, setViewer] = useState("Guest");
@@ -8,6 +9,7 @@ export default function GoogleAuth() {
   const allowed = viewer === owner;
   return (
       <section className="detail-section lab-panel">
+      <LocalEmulatorLink port={15000}/>
       <h2 className="detail-section-title">Who can read a profile? · Ai được đọc hồ sơ?</h2>
       <p>Google sign-in establishes an identity. The database checks that identity each time the app requests a profile. Try the ownership rule below using two fictional accounts.</p>
       <p lang="vi">Chọn người đang đăng nhập và chủ hồ sơ. Trong ví dụ này, hai người có mã tài khoản riêng. Firestore chỉ cho đọc khi mã người gửi yêu cầu trùng với mã chủ hồ sơ.</p>

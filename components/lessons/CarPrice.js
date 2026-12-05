@@ -21,8 +21,8 @@ export default function CarPrice() {
       </section>
       <section className="detail-section">
         <h2 className="detail-section-title">Train with a local CSV / Huấn luyện với CSV cục bộ</h2>
-        <p className="detail-text">Install NumPy for Python 3.12. Run <code>python car-price.py cars.csv --export private-model.json</code>, then choose the exported JSON above. The notebook uses the same script and CSV in its working directory.</p>
-        <p className="detail-text" lang="vi">Đặt mã Python, notebook và CSV trong cùng một thư mục. Chạy lệnh trên hoặc lần lượt chạy các ô notebook để tạo JSON riêng. Chọn tệp đó ở biểu mẫu phía trên để dự đoán trong trình duyệt.</p>
+        <p className="detail-text">Install NumPy for Python 3.12. Run <code>python car-price.py cars.csv --export private-model.json</code> to export the fitted parameters. The notebook uses the same script and CSV in its working directory.</p>
+        <p className="detail-text" lang="vi">Đặt mã Python, notebook và CSV trong cùng một thư mục. Chạy lệnh trên hoặc lần lượt chạy các ô notebook để tạo JSON riêng. Biểu mẫu phía trên tự tải mô hình đã huấn luyện.</p>
         <div className="detail-links"><a className="btn btn-secondary" href="/learning/car-price.py" download>Training script (.py)</a><a className="btn btn-secondary" href="/learning/car-price.ipynb" download>Notebook (.ipynb)</a></div>
       </section>
     </>

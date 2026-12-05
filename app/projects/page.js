@@ -8,15 +8,20 @@ const categories = ["All", ...new Set(projects.map((project) => project.category
 
 export default function ProjectsPage() {
   const [selectedCategory, setSelectedCategory] = useState("All");
+  const [query,setQuery] = useState("");
+  const normalize = value => value.normalize("NFD").replace(/\p{M}/gu,"").toLowerCase().replaceAll("đ","d");
 
-  const filteredProjects =
-    selectedCategory === "All"
-      ? projects
-      : projects.filter((project) => project.category === selectedCategory);
+  const term=normalize(query.trim());
+  const filteredProjects = projects.filter(project =>
+    (selectedCategory === "All" || project.category === selectedCategory) &&
+    normalize([project.title,project.description,project.slug,...project.technologies].join(" ")).includes(term));
 
   return (
     <div className="projects-section">
       <h1 className="page-title">Projects</h1>
+      <label className="directory-search">Tìm bài thực hành · Search projects
+        <input type="search" maxLength={120} placeholder="Anime, táo, camera…" value={query} onChange={e=>setQuery(e.target.value)}/>
+      </label>
 
       {/* Category Filter Buttons */}
       <div className="filter-buttons">

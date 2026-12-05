@@ -25,10 +25,18 @@ export function readPriceModel(model) {
   if (!Array.isArray(model.knots) || model.knots.length > 9
       || model.knots.some(k => !vector(k, 2) || !Number.isInteger(k[0]) || k[0] < 0 || k[0] >= numberKeys.length)) invalid();
   if (!vector(model.weights, expected + model.knots.length)) invalid();
+  if (model.brandModels) {
+    for (const brand of model.categories.Brand) {
+      const names = model.brandModels[brand];
+      if (!Array.isArray(names) || !names.length || !names.every(name => model.categories.Model.includes(name))) invalid();
+    }
+  }
   return model;
 }
 
 export function estimatePrice(model, fields) {
+  if (model.brandModels && !model.brandModels[fields.Brand]?.includes(fields.Model))
+    throw Error("Unknown brand and model combination / Mẫu xe chưa có trong dữ liệu của hãng đã chọn.");
   const z = numberKeys.map((key, i) => {
     const raw = fields[key];
     const n = Number(raw);
@@ -49,4 +57,14 @@ export function estimatePrice(model, fields) {
   const price = features.reduce((sum, v, i) => sum + v * model.weights[i], 0);
   if (!Number.isFinite(price)) throw new Error("Numerical overflow / Tràn số.");
   return price;
+}
+
+function searchKey(text) {
+  return String(text ?? "").normalize("NFKD").replace(/\p{M}/gu, "").toLowerCase().replace(/[^a-z0-9]/g, "");
+}
+
+export function matchCarName(text, choices, kind) {
+  let key = searchKey(text);
+  if (kind === "Brand" && key === "mercedesbenz") key = "mercedes";
+  return choices.find(choice => searchKey(choice) === key);
 }

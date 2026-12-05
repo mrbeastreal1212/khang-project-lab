@@ -165,3 +165,15 @@ The CSV workbench under `/projects/csv-cleaning` reads UTF-8 comma-separated tex
 The Google sign-in lesson under `/projects/google-auth-profiles` demonstrates ownership rules in the browser. Its downloadable standalone app connects to the Firebase Auth and Firestore emulators on loopback. The fictional Google chooser, session restoration, owner CRUD and denied cross-account access can be tested without connecting to a real project. See the README in the download.
 
 For an interactive release, check the exported pages in Chrome at desktop and mobile widths. Submit invalid input, exercise the generated sheet and test local model import, prediction and rejection. Verify that SVG chart titles have text in the static HTML and that direct loads show no React hydration errors. A successful local export does not establish the production deploy SHA.
+## Current release · Applications for visitors
+
+The directory has 34 project routes. Search by title, technology, Vietnamese description or slug. Older milestones below describe earlier versions.
+
+- Car Price, Apples vs Tomatoes and Dogs vs Cats load fitted parameters from `public/models/`. The owner authorized these three models. The car form checks training bounds and observed brand/model pairs. Check the model scores and scope on the corresponding project pages before interpreting a prediction.
+- Detect Face and Book uses Google’s Apache-licensed BlazeFace and EfficientDet-Lite0. The replacement was selected because the original two-class Teachable Machine model cannot locate objects. Both models and the MediaPipe runtime are served by the site. The build and development commands copy the runtime from the locked npm package. Camera frames and selected photos stay in the browser. License and provenance are in `public/vision-models/`.
+- The anime catalogue uses licensed films. The concert exercise calculates a local estimate. The blog and product-entry apps store the visitor's own entries locally. The product API catalogue reads a public endpoint and can retry a failed load.
+- The data-analysis pages take a visitor's CSV. Source records, aviation aggregates and traffic aggregates are kept private. The data-analysis and model-training notebooks underlying the exercises are documented in the owner's private reconciliation.
+- On the owner's machine the Google account and email account labs link to the running Firebase emulators. Hosted identity and shared database access remain pending by owner decision. Public pages explain availability.
+- GameMaker projects, checkpoints, clinical teaching examples, short practice scripts, unmodified templates and third-party reference code remain in the private inventory. The earlier platform physics exercise remains at its original URL.
+
+Release checks: run `npm ci`, `npm run lint`, `node scripts/test-learning-labs.mjs` and `npm run build` with Node 24. Verify the exported routes in Chrome, including automatic model loading, unsupported inputs, camera stop/restart, site search, local storage and CSV filters. A Netlify deploy permalink can be matched against the Git SHA if the main site requires authentication.

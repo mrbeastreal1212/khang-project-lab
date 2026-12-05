@@ -1,9 +1,14 @@
-import ImageLab from "./ImageLab";
+import Link from "next/link";
+import ClassifierErrors from "./ClassifierErrors";
 
 export default function ImageClassification() {
   return (
     <>
-      <ImageLab />
+      <ClassifierErrors />
+      <div className="detail-links">
+        <Link className="btn btn-secondary" href="/projects/apples-vs-tomatoes">Nhận diện trái cây · Fruit classifier</Link>
+        <Link className="btn btn-secondary" href="/projects/dogs-vs-cats">Nhận diện chó mèo · Pet classifier</Link>
+      </div>
       <section className="detail-section">
         <h2 className="detail-section-title">What can colour predict?</h2>
         <p className="detail-text">Each photo becomes 96 numbers: 48 histogram bins for hue, saturation and brightness, plus the red, green and blue values of a 4 × 4 grid. Each feature is scaled using its training-set standard deviation. The five nearest training photos vote on the label.</p>
@@ -32,7 +37,7 @@ export default function ImageClassification() {
       <section className="detail-section">
         <h2 className="detail-section-title">Revisiting the Colab CNN · Chạy lại mạng tích chập</h2>
         <p className="detail-text">A separate CPU run retained the notebook’s three convolutional layers, resized inputs to 64 × 64 and trained for two epochs on 269 photos. It classified 61 of 96 held-out photos correctly (63.54%).</p>
-        <p className="detail-text" lang="vi">Trong 53 ảnh táo, CNN nhận đúng 39 ảnh. Trong 43 ảnh cà chua, CNN nhận đúng 22 ảnh. Kết quả này thuộc lần chạy rút gọn trên máy. Biểu mẫu đầu trang dùng mô hình RGB8 riêng do người dùng nạp.</p>
+        <p className="detail-text" lang="vi">Trong 53 ảnh táo, CNN nhận đúng 39 ảnh. Trong 43 ảnh cà chua, CNN nhận đúng 22 ảnh. Kết quả này thuộc lần chạy rút gọn trên máy. Ứng dụng nhận diện trái cây chạy mô hình RGB8 trực tiếp trong trình duyệt.</p>
       </section>
       <section className="detail-section">
         <h2 className="detail-section-title">Reproduce the experiment <span lang="vi">/ Chạy lại</span></h2>

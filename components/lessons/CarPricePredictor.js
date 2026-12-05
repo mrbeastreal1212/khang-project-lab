@@ -1,62 +1,53 @@
 "use client";
 
-import { useRef, useState } from "react";
-import { categoryKeys, estimatePrice, numberKeys, readPriceModel } from "./car-price-inference.mjs";
+import { useState } from "react";
+import { estimatePrice, matchCarName, numberKeys, readPriceModel } from "./car-price-inference.mjs";
+import useLocalModel from "./useLocalModel";
 import styles from "./CarPrice.module.css";
 
 const labels = {"Year":"Năm sản xuất","Engine Size":"Dung tích động cơ","Mileage":"Quãng đường đã đi",
   "Brand":"Hãng xe","Model":"Mẫu xe","Fuel Type":"Nhiên liệu","Transmission":"Hộp số","Condition":"Tình trạng"};
 
 export default function CarPricePredictor() {
-  const [model, setModel] = useState(null);
+  const {model, error, retry} = useLocalModel("/models/car-price.json", readPriceModel);
   const [fields, setFields] = useState({});
-  const [busy, setBusy] = useState(false);
   const [message, setMessage] = useState("");
   const [price, setPrice] = useState(null);
-  const request = useRef(0);
-  async function load(file) {
-    const current = ++request.current;
-    setBusy(Boolean(file)); setModel(null); setMessage(""); setPrice(null);
-    if (!file) return;
-    try {
-      if (file.size > 1024 * 1024) throw new Error("Maximum 1 MiB / Tối đa 1 MiB.");
-      let data;
-      try { data = JSON.parse(await file.text()); }
-      catch { throw new Error("Invalid JSON / JSON không hợp lệ."); }
-      if (request.current !== current) return;
-      const next = readPriceModel(data);
-      const initial = {};
-      for (const key of categoryKeys) initial[key] = next.categories[key][0];
-      for (const key of numberKeys) initial[key] = "";
-      setFields(initial); setModel(next);
-    } catch (error) { if (current === request.current) setMessage(error.message); }
-    finally { if (current === request.current) setBusy(false); }
-  }
+  const brands = model?.categories.Brand || [];
+  const brand = matchCarName(fields.Brand, brands, "Brand");
+  const names = model?.brandModels?.[brand] || [];
   function change(key, value) {
-    setFields(previous => ({...previous, [key]:value})); setPrice(null); setMessage("");
+    setFields(previous => ({...previous, [key]:value}));
+    setPrice(null); setMessage("");
   }
   function predict(event) {
     event.preventDefault(); setPrice(null); setMessage("");
-    try { setPrice(estimatePrice(model, fields)); }
-    catch (error) { setMessage(error.message); }
+    try {
+      if (!brand) throw Error("Unknown brand / Hãng xe chưa có trong tập huấn luyện.");
+      const name = matchCarName(fields.Model, names);
+      if (!name) throw Error("Unknown model for this brand / Mẫu xe chưa có trong dữ liệu của hãng đã chọn.");
+      setPrice(estimatePrice(model, {...fields, Brand:brand, Model:name}));
+    } catch (err) { setMessage(err.message); }
   }
   return <section className="detail-section" aria-labelledby="car-predict">
     <h2 className="detail-section-title" id="car-predict">Predict a car price / Dự đoán giá xe</h2>
-    <p className="detail-text">Open your private model JSON, then enter a car’s details. The file stays in your browser. / Mở tệp mô hình riêng trên máy, rồi nhập thông tin xe. Trình duyệt xử lý tại chỗ.</p>
-    <label className={styles.file}>Model JSON / Tệp mô hình
-      <input type="file" accept=".json,application/json" onChange={e => load(e.target.files[0])}/>
-    </label>
-    {busy && <p role="status">Reading / Đang đọc…</p>}
+    <p className="detail-text">Choose a brand and model from the training set, then enter the car’s details. / Nhập hãng và mẫu xe có trong gợi ý, rồi điền thông số xe.</p>
+    {error ? <p role="alert">Model unavailable / Chưa tải được mô hình. <button className="btn btn-secondary" onClick={retry}>Retry / Thử lại</button></p>
+      : !model && <p role="status">Loading model / Đang tải mô hình…</p>}
     {model && <form onSubmit={predict} noValidate>
-      <p role="status">Model loaded / Đã nạp: <strong>{model.estimator}</strong></p>
       <div className={styles.grid}>
+        {["Brand","Model"].map(key => <label key={key}>{labels[key]} / {key}
+          <input type="text" required list={"car-options-"+key} autoComplete="off" value={fields[key] || ""}
+            placeholder={key === "Brand" ? "Toyota" : names[0] || "…"} onChange={e=>change(key,e.target.value)}/>
+          <datalist id={"car-options-"+key}>{(key==="Brand" ? brands : names).map(v=><option key={v} value={v}/>)}</datalist>
+        </label>)}
         {numberKeys.map((key,i) => <label key={key}>{labels[key]} / {key}
           <input type="number" required min={model.minimum[i]} max={model.maximum[i]} step={key === "Year" ? "1" : "any"}
-            placeholder={model.minimum[i]+" – "+model.maximum[i]} value={fields[key]} onChange={e=>change(key,e.target.value)}/>
+            placeholder={model.minimum[i]+" – "+model.maximum[i]} value={fields[key] || ""} onChange={e=>change(key,e.target.value)}/>
         </label>)}
-        {categoryKeys.map(key => <label key={key}>{labels[key]} / {key}
-          <select value={fields[key]} onChange={e=>change(key,e.target.value)}>
-            {model.categories[key].map(value=><option key={value}>{value}</option>)}
+        {["Fuel Type","Transmission","Condition"].map(key => <label key={key}>{labels[key]} / {key}
+          <select required value={fields[key] || ""} onChange={e=>change(key,e.target.value)}>
+            <option value="">Choose / Chọn…</option>{model.categories[key].map(value=><option key={value}>{value}</option>)}
           </select>
         </label>)}
       </div>

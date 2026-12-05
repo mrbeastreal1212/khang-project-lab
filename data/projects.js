@@ -124,4 +124,76 @@ export const projects = [
     category: "Computer Vision", technologies: ["RGB", "Arrays", "JavaScript"],
     description: "Paint an image pixel by pixel. Chỉnh ba kênh RGB và xem giá trị từng phần tử của ma trận ảnh.",
   },
+  {"id":15,"slug":"apples-vs-tomatoes","title":"Apples vs Tomatoes","category":"Machine Learning","description":"Chọn ảnh, dùng ảnh mẫu hoặc webcam để phân biệt táo và cà chua.","technologies":["RGB","Neural network"]},
+  {"id":16,"slug":"detect-face-and-book","title":"Detect Face and Book","category":"Computer Vision","description":"Tìm khuôn mặt và cuốn sách trong ảnh hoặc khung hình camera ngay trên thiết bị.","technologies":["MediaPipe","BlazeFace","EfficientDet"]},
+  {"id":17,"slug":"local-blog","title":"Blog Notebook","category":"Web Development","description":"Viết và mở lại bài đã lưu trong cùng trình duyệt.","technologies":["React","Browser storage"]},
+  {"id":18,"slug":"airplane-crashes","title":"Airplane Crash Records","category":"Data Analysis","description":"Lọc và phân tích hồ sơ sự cố hàng không từ CSV của bạn.","technologies":["CSV","JavaScript"]},
+  {"id":20,"slug":"traffic-accidents","title":"Traffic Accident Explorer","category":"Data Analysis","description":"Khám phá điều kiện đường, thời tiết và tỷ lệ tai nạn có ghi nhận trong CSV cục bộ.","technologies":["CSV","JavaScript"]},
+  {"id":21,"slug":"anime-website","title":"Anime Website","category":"Web Development","description":"Duyệt danh mục phim hoạt hình có giấy phép, xem chi tiết và phát phim.","technologies":["HTML video","React"]},
+  {"id":22,"slug":"email-account-lab","title":"Email Sign In and Sign Up","category":"Web Development","description":"Tạo tài khoản và khôi phục mật khẩu trong môi trường thử nghiệm Firebase.","technologies":["Firebase Authentication"]},
+  {
+    id: 29, slug: "student-filters", title: "Student Record Filters",
+    category: "Data Analysis", technologies: ["CSV","Python"],
+    description: "Lọc theo lớp, giới tính, điểm trung bình.",
+  },
+  {
+    id: 30, slug: "payroll-filters", title: "Payroll Analysis",
+    category: "Data Analysis", technologies: ["CSV","Python"],
+    description: "Tính tổng tiền lương và lọc theo ngưỡng tuổi, mức lương.",
+  },
+  {
+    id: 31, slug: "car-fleet-analysis", title: "Vehicle Fleet Analysis",
+    category: "Data Analysis", technologies: ["CSV","Python"],
+    description: "Khám phá phân bố hãng, năm, nhiên liệu và giá trung bình.",
+  },
+  {
+    id: 32, slug: "house-price-regression", title: "House Area & Price",
+    category: "Machine Learning", technologies: ["CSV","Python"],
+    description: "Học quan hệ giữa diện tích và giá nhà từ CSV của bạn.",
+  },
+  {
+    id: 33, slug: "laptop-price-regression", title: "Laptop RAM & Price",
+    category: "Machine Learning", technologies: ["CSV","Python"],
+    description: "Dùng RAM để thử ước tính giá và đánh giá sai số trên dữ liệu giữ lại.",
+  },
+  {
+    id: 34, slug: "coffee-sales", title: "Coffee Sales",
+    category: "Data Analysis", technologies: ["CSV","Pandas"],
+    description: "Phân tích doanh thu, mặt hàng và giờ bán từ bảng giao dịch.",
+  },
+  {
+    id: 35, slug: "advertising-revenue", title: "Advertising & Revenue",
+    category: "Machine Learning", technologies: ["CSV","Regression"],
+    description: "Khớp hồi quy và đánh giá dự đoán doanh thu từ chi phí quảng cáo.",
+  },
+  {
+    id: 36, slug: "hockey-roster-cleaning", title: "Hockey Roster Cleaning",
+    category: "Data Analysis", technologies: ["CSV","Pandas"],
+    description: "Rà soát nơi sinh, giá trị thiếu và hàng trùng trong danh sách cầu thủ.",
+  },
+  {
+    id: 37, slug: "dogs-vs-cats", title: "Dogs vs Cats",
+    category: "Machine Learning", technologies: ["Computer vision","CNN"],
+    description: "Chọn ảnh chó hoặc mèo để phân loại tại máy.",
+  },
+  {
+    id: 38, slug: "concert-ticket-practice", title: "Concert Ticket Practice",
+    category: "Web Development", technologies: ["React","JavaScript"],
+    description: "Thử chọn vé và tính chi phí cho nhóm. Bài tập không nhận đặt chỗ.",
+  },
+  {
+    id: 39, slug: "fake-store-catalog", title: "Product API Catalogue",
+    category: "Web Development", technologies: ["Fetch","JSON"],
+    description: "Duyệt danh mục và thử đọc dữ liệu từ API sản phẩm.",
+  },
+  {
+    id: 40, slug: "product-pagination", title: "Product Pages",
+    category: "Web Development", technologies: ["Pagination","Local storage"],
+    description: "Thêm sản phẩm và duyệt danh sách phân trang trên máy.",
+  },
+  {
+    id: 41, slug: "product-inventory", title: "Product Inventory",
+    category: "Web Development", technologies: ["JavaScript","OOP"],
+    description: "Quản lý danh mục sản phẩm bằng thao tác của lớp đối tượng.",
+  },
 ];

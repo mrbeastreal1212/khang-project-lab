@@ -97,6 +97,7 @@ def fit_candidate(rows, candidate):
             "numberKeys": list(NUMBERS), "categoryKeys": list(CATEGORIES),
             "minimum": numeric.min(axis=0).tolist(), "maximum": numeric.max(axis=0).tolist(),
             "mean": mean.tolist(), "scale": scale.tolist(), "categories": categories,
+            "brandModels": {brand: sorted({r["Model"] for r in rows if r["Brand"] == brand}) for brand in categories["Brand"]},
             "knots": knots, "weights": weights.tolist()}
 
 

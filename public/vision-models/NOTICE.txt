@@ -1,0 +1,4 @@
+MediaPipe models from Google, distributed unmodified under the Apache License 2.0 (LICENSE.txt).
+face.tflite: BlazeFace short-range FP16 (v1). https://huggingface.co/litert-community/MediaPipe-FaceDetector-BlazeFace-Short-Range
+book.tflite: EfficientDet-Lite0 INT8 (v1), COCO object detector. https://huggingface.co/litert-community/MediaPipe-ObjectDetector-EfficientDet-Lite0
+The browser application selects the book class. The MediaPipe Tasks Vision JS/WASM runtime is provided by Google under the Apache License 2.0.

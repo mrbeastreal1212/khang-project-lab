@@ -1,6 +1,6 @@
 // RFC-style quoting; delimiters inside quoted fields are data.
-export function parseCsv(raw) {
-  if (raw.length > 300000) throw Error("CSV exceeds 300 KB · Tệp quá lớn.");
+export function parseCsv(raw, {maxChars = 300000, maxRecords = 2000} = {}) {
+  if (raw.length > maxChars) throw Error("CSV exceeds the size limit · Tệp quá lớn.");
   const text=raw.replace(/^\uFEFF/,"");
   const rows=[];
   let row=[], field="", quoted=false, closed=false;
@@ -13,7 +13,7 @@ export function parseCsv(raw) {
     finishField();
     if(row.length!==1 || row[0]!=="") rows.push(row);
     row=[];
-    if(rows.length>2001) throw Error("Maximum 2000 records · Tối đa 2000 bản ghi.");
+    if(rows.length>maxRecords+1) throw Error(`Maximum ${maxRecords} records · Tối đa ${maxRecords} bản ghi.`);
   }
   for(let i=0;i<text.length;i++) {
     const c=text[i];

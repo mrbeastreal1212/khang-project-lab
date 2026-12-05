@@ -1,0 +1,6 @@
+.grid {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(16rem,100%),1fr));gap:1.2rem}
+.card {min-width:0;padding:1rem;border:1px solid #334859;border-radius:.7rem}
+.card h3 {margin:.6rem 0 .2rem}
+.card p {margin:.3rem 0}
+.poster,.player {display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;border-radius:.4rem;background:#172530}
+.credit {font-size:.85rem;line-height:1.65}

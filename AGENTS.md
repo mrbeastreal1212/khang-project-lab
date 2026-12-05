@@ -12,6 +12,6 @@ This block is written and re-added by `next dev` — verify at `node_modules/nex
 
 Keep JavaScript App Router pages, local project data, plain CSS and static export. Preserve existing slugs. Write educational lessons in Vietnamese and English. Keep browser state inside the smallest interactive component.
 
-Publish newly authored code and articles only. Keep source photos, datasets, serialized models, credentials, archives of original materials and private reports outside this repository. Report model results with the evaluation split, comparison baseline and limitations.
+Publish authored code and articles. The owner authorized distributing fitted parameters for the car, fruit and pet predictors. Keep raw training data, private reports, original archives and credentials outside the repository. Third-party models and examples need verified distribution rights and attribution. Report model results with the evaluation split, comparison baseline and limitations. Aviation and traffic dashboards read the visitor's CSV locally. Real hosted Firebase authentication awaits an authorized test project.
 
 Before releasing, run lint and build, then exercise the exported pages, filters and downloads at desktop and mobile widths. Confirm production serves the new content after deployment.
