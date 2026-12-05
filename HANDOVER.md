@@ -138,3 +138,18 @@ npm run build
 3. **Search Input:** Add a simple text search alongside category filtering on `/projects`.
 4. **About Page:** Add `/about` with Khang's CS learning journey and skills.
 5. **Theme Toggle:** Optional Light/Dark mode switch using CSS variables.
+# Learning projects update — 2026-12-05
+
+The original handover is preserved above. The registry retains its six historical slugs. Five additional lessons have authored bilingual content in `components/lessons/`. The detail route selects the matching lesson through `data/project-lessons.js`. Categories are derived from the registry.
+
+| Route under /projects/ | Lesson |
+| --- | --- |
+| tree-centers | Iterative leaf pruning with an independent shortest-path check |
+| grade-statistics | Interactive mean and median, including a zero score |
+| image-classification-baselines | Five-nearest-neighbour image baselines and separate holdout results |
+| car-price-benchmark | Held-out ridge regression compared with a training-median predictor |
+| bubble-sheet-recognition | Blank, multiple and single marks on a five-option form |
+
+Downloads in `public/learning/` contain authored educational material. Obtain licensed data separately to reproduce data-dependent experiments. The image ZIP contains its dependency file. For the car-price script use Python and NumPy. For the scanner use NumPy and OpenCV. Tree centers and the grade exercise use the Python standard library.
+
+Use Node 24, `npm ci`, `npm run lint` and `npm run build`. Netlify publishes `out/`; the Windows postbuild script provides dotted navigation payload filenames for static serving. The portfolio domain supplied by the owner is https://pkwebsite1202.netlify.app. Confirm deployment using the emitted lesson HTML and download hashes.

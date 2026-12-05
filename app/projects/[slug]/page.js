@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { projects } from "@/data/projects";
+import { lessons } from "@/data/project-lessons";
 
 export async function generateStaticParams() {
   return projects.map((project) => ({
@@ -61,7 +62,14 @@ export default async function ProjectDetailPage({ params }) {
         </div>
       </header>
 
-      {/* About This Project */}
+      {lessons[slug] ?? <LegacyProjectDetails project={project} />}
+    </article>
+  );
+}
+
+function LegacyProjectDetails({ project }) {
+  return (
+    <>
       <section className="detail-section">
         <h2 className="detail-section-title">About This Project</h2>
         <p className="detail-text">{project.description}</p>
@@ -107,6 +115,6 @@ export default async function ProjectDetailPage({ params }) {
           </p>
         )}
       </section>
-    </article>
+    </>
   );
 }

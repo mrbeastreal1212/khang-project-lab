@@ -15,9 +15,9 @@ export default function Navbar() {
             Projects
           </Link>
           <a
-            href="#"
+            href="https://github.com/mrbeastreal1212/khang-project-lab"
             className="nav-link"
-            aria-label="GitHub Repository (coming soon)"
+            aria-label="Khang's Project Lab on GitHub"
           >
             GitHub
           </a>

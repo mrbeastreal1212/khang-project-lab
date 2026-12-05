@@ -4,13 +4,7 @@ import { useState } from "react";
 import ProjectCard from "@/components/ProjectCard";
 import { projects } from "@/data/projects";
 
-const categories = [
-  "All",
-  "Game Development",
-  "Machine Learning",
-  "Web Development",
-  "Competitive Programming",
-];
+const categories = ["All", ...new Set(projects.map((project) => project.category))];
 
 export default function ProjectsPage() {
   const [selectedCategory, setSelectedCategory] = useState("All");
@@ -30,6 +24,7 @@ export default function ProjectsPage() {
           <button
             key={category}
             type="button"
+            aria-pressed={selectedCategory === category}
             className={`filter-btn ${selectedCategory === category ? "active" : ""}`}
             onClick={() => setSelectedCategory(category)}
           >

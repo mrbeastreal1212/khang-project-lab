@@ -455,6 +455,54 @@ body {
   font-style: italic;
 }
 
+.lesson-table-wrap {
+  max-width: 100%;
+  overflow-x: auto;
+}
+
+.lesson-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-variant-numeric: tabular-nums;
+}
+
+.lesson-table caption {
+  padding-bottom: 0.5rem;
+  text-align: left;
+  color: var(--text-secondary);
+}
+
+.lesson-bars {
+  display: grid;
+  gap: 0.75rem;
+}
+
+.lesson-bars figcaption {
+  color: var(--text-secondary);
+}
+
+.lesson-bars div {
+  display: grid;
+  grid-template-columns: minmax(6rem, 10rem) minmax(2rem, 1fr) auto;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.lesson-bars meter {
+  width: 100%;
+}
+
+.lesson-bars strong {
+  font-variant-numeric: tabular-nums;
+}
+
+.lesson-table th,
+.lesson-table td {
+  padding: 0.5rem;
+  border-bottom: 1px solid var(--border-color);
+  text-align: left;
+}
+
 .detail-links {
   display: flex;
   gap: 1rem;
