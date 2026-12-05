@@ -10,9 +10,9 @@ export default function BubbleSheets() {
         <p className="detail-text" lang="vi">Thuật toán tìm bốn góc, làm phẳng phiếu rồi tách mực khỏi nền. Trong từng hàng A–E, nó đo tỷ lệ điểm mực trong phần elip giữa ô. Hàng không có ô đạt ngưỡng được giữ trống; nếu nhiều ô đạt ngưỡng, chương trình giữ mọi lựa chọn để người chấm xem lại.</p>
       </section>
       <section className="detail-section">
-        <h2 className="detail-section-title">Python results on seven local sheets</h2>
-        <p className="detail-text">In the Python scanner, for all seven files, the five row readings matched a manual transcription. One sheet was blank and two files were identical, leaving six distinct examples. These examples informed debugging. Agreement here measures regression behaviour on known sheets.</p>
-        <p className="detail-text" lang="vi">Chạy bằng Python, bảy tệp kiểm thử cho kết quả khớp với bản chép tay. Có một phiếu trắng và một cặp tệp trùng, nên chỉ có sáu ví dụ khác nhau. Điểm của thí sinh phụ thuộc vào khóa đáp án riêng. Chưa có tập kiểm thử độc lập hay kết quả cho mô hình CNN.</p>
+        <h2 className="detail-section-title">Three readers on seven local sheets</h2>
+        <p className="detail-text">On seven five-choice sheets, the Python contour scanner matched 35 of 35 transcribed rows. The manually aligned browser reader matched 34 of 35. It read one marked A as blank. The original, privately recovered CNN matched 29 of 35. Its highest-score rule forced a choice on all five blank rows and misread one filled row.</p>
+        <p className="detail-text" lang="vi">Bộ thử gồm một phiếu trắng và một cặp bản sao, tổng cộng sáu phiếu khác nhau. Các ảnh này đã được dùng để kiểm tra trong quá trình phát triển. Kết quả đo độ khớp với bản chép tay trên các phiếu quen thuộc. Điểm bài thi còn phụ thuộc vào đáp án do người chấm nhập.</p>
       </section>
       <section className="detail-section">
         <h2 className="detail-section-title">Run the Python scanner <span lang="vi">/ Chạy trình chấm Python</span></h2>

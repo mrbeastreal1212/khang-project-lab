@@ -156,6 +156,8 @@ Use Node 24, `npm ci`, `npm run lint` and `npm run build`. Netlify publishes `ou
 
 ## Interactive release
 
+Fourteen project URLs are included. The additional RGB pixel grid at `/projects/rgb-pixel-grid` is a practical companion to the array-based image-editing notebook.
+
 All six historical project URLs now open working exercises. The platformer uses a newly authored level with turn-based movement. The web card editor exposes its generated HTML. The classification and regression labs train on editable points in memory. The two algorithm visualizers accept input, pause and step forward or backward. The tree-centre lesson also accepts an edge list.
 
 The CSV workbench under `/projects/csv-cleaning` reads UTF-8 comma-separated text locally. A small authored notebook reproduces the transformation. The sheet reader accepts a local picture or a generated practice sheet. The image and vehicle predictors require the visitor to select a compatible private model file. Their pages link to training code. Keep all fitted parameters, source data and original notebook outputs outside the public repository.

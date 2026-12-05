@@ -30,6 +30,11 @@ export default function ImageClassification() {
         <p className="detail-text" lang="vi">Mô hình nhận nhầm 19/53 ảnh táo thành cà chua và 40/80 ảnh mèo thành chó. Quy trình gộp ảnh trùng pixel, loại nhóm trùng nhưng khác nhãn và lọc ảnh gần trùng giữa hai tập. Cùng một đối tượng vẫn có thể xuất hiện ở nhiều góc chụp. Điểm số chưa cho biết độ chính xác với một nguồn ảnh mới.</p>
       </section>
       <section className="detail-section">
+        <h2 className="detail-section-title">Revisiting the Colab CNN · Chạy lại mạng tích chập</h2>
+        <p className="detail-text">A separate CPU run retained the notebook’s three convolutional layers, resized inputs to 64 × 64 and trained for two epochs on 269 photos. It classified 61 of 96 held-out photos correctly (63.54%).</p>
+        <p className="detail-text" lang="vi">Trong 53 ảnh táo, CNN nhận đúng 39 ảnh. Trong 43 ảnh cà chua, CNN nhận đúng 22 ảnh. Kết quả này thuộc lần chạy rút gọn trên máy. Biểu mẫu đầu trang dùng mô hình RGB8 riêng do người dùng nạp.</p>
+      </section>
+      <section className="detail-section">
         <h2 className="detail-section-title">Reproduce the experiment <span lang="vi">/ Chạy lại</span></h2>
         <p className="detail-text">The download includes the evaluator, two tests, pinned dependencies and bilingual instructions. Reproducing the scores requires the original local photos. The tests generate their own images.</p>
         <p className="detail-text" lang="vi">Gói tải chứa mã Python, hai bài kiểm thử, phiên bản thư viện và hướng dẫn. Kiểm thử tự sinh ảnh. Muốn tái lập các chỉ số ở bảng, cần bộ ảnh gốc lưu riêng trên máy.</p>
